@@ -180,7 +180,7 @@ if (cq) {
     cq.querySelector('#cq-why').textContent = why;
     const img = cq.querySelector('#cq-img');
     img.src = src;
-    img.alt = title + ', a design concept';
+    img.alt = title;
     cq.querySelector('#cq-features').replaceChildren(...features.slice(0, 4).map((text) => {
       const li = document.createElement('li');
       li.textContent = text;
