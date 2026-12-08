@@ -157,7 +157,7 @@ if (cq) {
     back.hidden = at === 0;
     back.textContent = done ? 'Start over' : 'Back';
     next.textContent = done ? 'Send this to Tom' : at === stepEls.length - 1 ? 'See my build' : 'Next';
-    progress.textContent = done ? 'Where we would start' : 'Question ' + (at + 1) + ' of ' + stepEls.length;
+    progress.textContent = done ? 'Where I would start' : 'Question ' + (at + 1) + ' of ' + stepEls.length;
     bar.style.transform = 'scaleX(' + Math.min(at, stepEls.length) / stepEls.length + ')';
     if (!move) return;
     const target = done ? cq.querySelector('#cq-pick') : stepEls[at].querySelector('input');
@@ -250,7 +250,7 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
     const btn = form.querySelector('button[type="submit"]');
     btn.setAttribute('aria-busy', 'true'); btn.disabled = true;
     fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) })
-      .then((r) => { help.textContent = r.ok ? 'Sent. Tom will reach out within one business day.' : 'That did not go through. Try again or call directly.'; })
+      .then((r) => { help.textContent = r.ok ? 'Sent. I will reach out within one business day.' : 'That did not go through. Try again or call directly.'; })
       .catch(() => { help.textContent = 'That did not go through. Try again or call directly.'; })
       .finally(() => { btn.removeAttribute('aria-busy'); btn.disabled = false; });
   });
